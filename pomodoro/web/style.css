@@ -1,0 +1,146 @@
+:root {
+  font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  color: #303033;
+  background: #7065bd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.app {
+  width: min(100%, 400px);
+  padding: 30px;
+  border-radius: 20px;
+  background: #f7f7fb;
+  box-shadow: 0 16px 36px rgb(34 27 93 / 20%);
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.timer {
+  text-align: center;
+}
+
+.timer__phase {
+  margin: 42px 0 22px;
+  color: #626269;
+  font-size: 18px;
+}
+
+.timer__circle {
+  position: relative;
+  display: grid;
+  width: min(200px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(#727ee7 var(--progress, 0%), #e8e9ed 0);
+}
+
+.timer__circle::before {
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+
+.timer__time {
+  position: relative;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.timer__actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 30px 0 40px;
+}
+
+.button {
+  min-height: 52px;
+  padding: 0 24px;
+  border: 2px solid #727ef0;
+  border-radius: 28px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button--primary {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(135deg, #7182e9, #674aa8);
+}
+
+.button--outline {
+  color: #6879ed;
+  background: #fff;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.progress {
+  padding: 20px;
+  border-radius: 16px;
+  background: #e9e9fa;
+}
+
+.progress h2 {
+  margin: 0 0 18px;
+  font-size: 16px;
+}
+
+.progress__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 0;
+  text-align: center;
+}
+
+.progress__stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+
+.progress__stats dt {
+  color: #626269;
+  font-size: 12px;
+}
+
+.progress__stats dd {
+  margin: 0;
+  color: #6d7aea;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.notice {
+  margin: 16px 0 0;
+  color: #626269;
+  font-size: 13px;
+  text-align: center;
+}
+
+.notice--error {
+  color: #a12636;
+}

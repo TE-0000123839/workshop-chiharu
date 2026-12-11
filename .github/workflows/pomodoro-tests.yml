@@ -1,0 +1,38 @@
+name: Pomodoro tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pomodoro
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-go@v5.5.0
+        with:
+          go-version-file: pomodoro/go.mod
+          cache: false
+      - run: go test ./...
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pomodoro
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5.6.0
+        with:
+          python-version: '3.12'
+      - run: node --test test/*.test.mjs
+      - run: python3 -m unittest discover -s test -p 'test_*.py'

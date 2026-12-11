@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ポモドーロタイマー</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.mjs"></script>
+</head>
+<body>
+  <main class="app">
+    <h1>ポモドーロタイマー</h1>
+
+    <section class="timer" aria-label="タイマー">
+      <p class="timer__phase" id="timer-phase" aria-live="polite">作業</p>
+      <div class="timer__circle" id="timer-progress" role="progressbar" aria-label="タイマーの進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="timer__time" id="timer-time">25:00</span>
+      </div>
+      <div class="timer__actions">
+        <button class="button button--primary" id="timer-toggle" type="button" disabled>開始</button>
+        <button class="button button--outline" id="timer-reset" type="button" disabled>リセット</button>
+      </div>
+    </section>
+
+    <section class="progress" aria-labelledby="progress-title">
+      <h2 id="progress-title">今日の進捗</h2>
+      <dl class="progress__stats">
+        <div>
+          <dt>完了</dt>
+          <dd id="completed-count">0</dd>
+        </div>
+        <div>
+          <dt>集中時間</dt>
+          <dd id="focus-time">0分</dd>
+        </div>
+      </dl>
+    </section>
+    <p class="notice notice--error" id="storage-error" role="alert" hidden></p>
+    <p class="notice">進捗はこのブラウザーに保存されます。複数タブでの同時操作には対応していません。</p>
+  </main>
+</body>
+</html>
