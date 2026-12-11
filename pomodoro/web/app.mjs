@@ -83,7 +83,6 @@ toggle.addEventListener("click", () => {
 
 reset.addEventListener("click", () => {
   const now = Date.now();
-  state = advanceState(state, now);
   completedPhase = null;
   state = { ...state, timer: resetTimer(state.timer) };
   persist();
